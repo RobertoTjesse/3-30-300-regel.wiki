@@ -10,12 +10,12 @@ Everything under `data/` is gitignored; nothing large is ever committed.
 | Tree points | NEO tree data (purchased, not public), one `.gpkg` per municipality | 2020-2022 | 3 |
 | Crown polygons | NEO `BOMEN_KRONEN` (purchased) | not recorded | 30 |
 | Buildings and addresses | BAG via PDOK (`download_bag_pdok.py`) | 27 September 2026 | 3 |
-| Buildings with a woonfunctie | BAG | 2025 | 300 |
+| Buildings with a woonfunctie | BAG, provincial copy (SDE `TOPOGRAFIE.BAG_PAND_PZH`), read during the FME run | 9 December 2025 | 300 |
 | Gemeente and provincie boundaries | Bestuurlijke gebieden (Kadaster) via PDOK | 28 September 2026 | 3, 30, 300 |
 | Wijken and buurten | CBS Wijk- en Buurtkaart 2025 via PDOK | 2025 | 3, 30, 300 (map) |
 | Buurten and land area | CBS Wijk- en Buurtkaart 2023 | 2023 | 30 |
-| Parks and woods | OpenStreetMap and TOP10NL | 2024 | 300 |
-| Paths and roads | OpenStreetMap | not recorded | 300 |
+| Parks and woods | OpenStreetMap and TOP10NL (`groenkaart.gdb`, layer `groen_uit_osm_top10_2024`) | 2024 | 300 |
+| Paths and roads (entrances) | OpenStreetMap, Geofabrik extract Zuid-Holland (`gis_osm_roads_free_1.shp`) | 2025 | 300 |
 
 ## Where the files are
 
