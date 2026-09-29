@@ -16,7 +16,7 @@ All three are computed for the province of **Zuid-Holland** and shown together o
 | | Result |
 |---|---|
 | 3 | 94.7% of homes see at least 3 trees; 2.0% see none (1.8 million homes in 978,428 buildings; 5.2 million trees) |
-| 30 | 1 of 50 municipalities reaches 30% canopy (Wassenaar, 32.5%); lowest Kaag en Braassem, 3.2% |
+| 30 | 1 of the 47 municipalities with a value reaches 30% canopy (Wassenaar, 32.5%); lowest Kaag en Braassem, 3.2%. Leiderdorp, Schiedam and Voorne aan Zee have no value (see [[Known issues]]) |
 | 300 | 78.9% of homes within a 5-minute walk of green, 99.2% within 15 minutes |
 
 ## Where to go next
