@@ -1,0 +1,34 @@
+# Web map and publishing
+
+**Live:** https://robertotjesse.github.io/3-30-300-regel/
+
+The 3, the 30 and the 300 behind a 3 / 30 / 300 switch, all on the same areas:
+
+| Zoom | Areas |
+|---|---|
+| < 10 | gemeenten (current boundaries) |
+| 10 - 11.5 | CBS wijken 2025 |
+| 11.5 - 13 | CBS buurten 2025 |
+| >= 13 | every residential building (the 3 and the 300; the 30 stays on buurten) |
+
+Areas with fewer than 10 homes get no percentage. The (i) button lists the sources and their dates. Background: the PDOK grey map or an aerial photo. Address search: the PDOK Locatieserver, filtered to the province.
+
+## Files
+
+| File | What |
+|---|---|
+| `web/index.html` | the map (MapLibre + PMTiles); settings (`PROVINCE`, `REPO`, colours, texts) at the top of the `<script>` |
+| `web/uitleg/*.html` | explanation pages in Dutch |
+| `web/build_tiles.py` | `web/data/3.pmtiles` from `<Province>_gebieden.gpkg` and `<Province>_woningen.gpkg` |
+| `web/build_tiles_30_300.py` | `web/data/30-300.pmtiles` from the FME results and the 3's areas |
+| `web/serve.py` | local preview with the HTTP Range requests PMTiles needs |
+
+Both tile files must stay under GitHub's 100 MB file limit; the build scripts warn if they don't.
+
+## Publishing
+
+1. Build the tiles: `python web/build_tiles.py` and `python web/build_tiles_30_300.py`.
+2. Check locally: `python web/serve.py`, then open http://localhost:8000.
+3. Copy `web/` **without the `.py` files** to the `gh-pages` branch, plus an empty `.nojekyll`, and push. GitHub Pages serves that branch.
+
+The tile files are never committed to `master`.
