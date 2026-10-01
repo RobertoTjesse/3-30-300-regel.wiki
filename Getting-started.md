@@ -34,7 +34,7 @@ Run everything **from the repository root** with the OSGeo4W Python, e.g. `C:\..
 | The 3, stages 1-3 | `python indicator_3_bomen/etl/01_tile_dem.py`, `02_compute_viewsheds.py --workers 4 --resume`, `03_merge_tiles.py`; or all three per municipality with `indicator_3_bomen/etl/run_all_municipalities.sh` (Git Bash) |
 | The 3, stages 4-6 | `python indicator_3_bomen/etl/04_score_buildings.py`, `05_merge_province.py`, `06_area_summaries.py` |
 | The 30 and 300 | run the workbenches in FME; copy the results to `data/fme_output/` |
-| Web map tiles | `python web/build_tiles.py` (the 3) and `python web/build_tiles_30_300.py` (the 30 and 300) |
+| Web map tiles | `python web/build_tiles.py` (the 3), `python web/build_tiles_30_300.py` (the 30 and 300) and `python web/build_tiles_groen.py` (the 300's green) |
 | Preview the map | `python web/serve.py`, then open http://localhost:8000 |
 | QGIS validation project | `C:\...\OSGeo4W\bin\python-qgis-ltr.bat qgis_validation\build_project.py` |
 | Run-time report | `python indicator_3_bomen/etl/generate_benchmark_report.py` writes `BENCHMARKS.md` |

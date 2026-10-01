@@ -25,8 +25,8 @@ Everything under `data/` is gitignored; nothing large is ever committed.
 | `data/interim/` | `province_dem.vrt`, `province_trees.gpkg` (5.2 million trees), BAG buildings and addresses, gemeenten, provincies, wijken, buurten; tiles during a run |
 | `data/processed/` | `<name>_viewshed.tif`, `<name>_woningen.gpkg`, `ZuidHolland_woningen.gpkg`, `ZuidHolland_gebieden.gpkg`, summary CSVs; `experiments/` |
 | `data/fme_output/` | FME results: `30_regel_v2.gdb` (30), `300.gdb` (300) |
-| `data/fme_input/` | FME inputs for the 30 and 300 |
-| `web/data/` | `3.pmtiles`, `30-300.pmtiles` (published on `gh-pages` only) |
+| `data/fme_input/` | FME inputs for the 30 and 300; the map's green areas are read from `groenvoorzieningen/groenkaart.gdb` (`config.FME_INPUT_DIR`) |
+| `web/data/` | `3.pmtiles`, `30-300.pmtiles`, `groen.pmtiles` (published on `gh-pages` only) |
 
 ## Temporal consistency
 

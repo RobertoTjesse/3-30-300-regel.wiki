@@ -14,7 +14,7 @@ The workbench [`indicator_300_park/fme/300_2025 regel.fmw`](https://github.com/R
 4. **Isochrones**: from every entrance, Valhalla (pedestrian profile, 5.1 km/h) computes the area reachable in 5 and in 15 minutes; all zones are dissolved.
 5. **Homes**: a BAG pand with a woonfunctie that lies in or touches a 5-minute zone meets the rule.
 
-`web/build_tiles_30_300.py` then counts, per gemeente, wijk and buurt, the share of homes within 5 and within 15 minutes (weighted by the number of homes per building).
+`web/build_tiles_30_300.py` then counts, per gemeente, wijk and buurt, the share of homes within 5 and within 15 minutes (weighted by the number of homes per building). The green from steps 1-2 is on the map too: the FME results hold only the entrances, so `web/build_tiles_groen.py` reads the workbench's input `groenkaart.gdb` with the same selection (TOP10NL water left out, as the workbench's reader does, then the filter of step 2).
 
 ## Choices
 
