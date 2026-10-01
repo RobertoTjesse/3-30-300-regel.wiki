@@ -20,11 +20,11 @@ On the 300, the parks and woods themselves are drawn from zoom 11 (dark green ou
 | `web/index.html` | the map (MapLibre + PMTiles); settings (`PROVINCE`, `REPO`, colours, texts) at the top of the `<script>` |
 | `web/uitleg/*.html`, `web/uitleg/en/*.html` | explanation pages in Dutch and English |
 | `web/build_tiles.py` | `web/data/3.pmtiles` from `<Province>_gebieden.gpkg` and `<Province>_woningen.gpkg` |
-| `web/build_tiles_30_300.py` | `web/data/30-300.pmtiles` from the FME results and the 3's areas |
+| `web/build_tiles_30_300.py` | `web/data/30-300.pmtiles` (areas, homes) and `web/data/looptijd.pmtiles` (walking zones, entrances) from the FME results and the 3's areas |
 | `web/build_tiles_groen.py` | `web/data/groen.pmtiles`: the 300's parks and woods, from the workbench's green input (`data/fme_input/groenvoorzieningen/groenkaart.gdb`) |
 | `web/serve.py` | local preview with the HTTP Range requests PMTiles needs |
 
-The tile files must each stay under GitHub's 100 MB file limit; the build scripts warn if they don't.
+The walking zones and entrances have a tile file of their own because MapLibre re-processes every loaded tile of a source when one of its layers is switched on or off; in `30-300.pmtiles` that meant all the building tiles. The tile files must each stay under GitHub's 100 MB file limit; the build scripts warn if they don't.
 
 ## Publishing
 
