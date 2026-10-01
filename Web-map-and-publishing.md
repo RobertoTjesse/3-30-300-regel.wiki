@@ -11,14 +11,14 @@ The 3, the 30 and the 300 behind a 3 / 30 / 300 switch, all on the same areas:
 | 11.5 - 13 | CBS buurten 2025 |
 | >= 13 | every residential building (the 3 and the 300; the 30 stays on buurten) |
 
-On the 300, the parks and woods themselves are drawn from zoom 11 (dark green outline, filled once the buildings show; click for type, source and area): the same green the calculation uses (no water, >= 300 m², perimeter/area <= 0.35). Areas with fewer than 10 homes get no percentage. The (i) button lists the sources and their dates. Background: the PDOK grey map or an aerial photo. Address search: the PDOK Locatieserver, filtered to the province.
+On the 300, the parks and woods themselves are drawn from zoom 11 (dark green outline, filled once the buildings show; click for type, source and area): the same green the calculation uses (no water, >= 300 m², perimeter/area <= 0.35). Areas with fewer than 10 homes get no percentage. The site is in Dutch; `?lang=en` (the link at the top of the panel) shows it in English, and every explanation page links to its counterpart. The (i) button lists the sources and their dates. Background: the PDOK grey map or an aerial photo. Address search: the PDOK Locatieserver, filtered to the province.
 
 ## Files
 
 | File | What |
 |---|---|
 | `web/index.html` | the map (MapLibre + PMTiles); settings (`PROVINCE`, `REPO`, colours, texts) at the top of the `<script>` |
-| `web/uitleg/*.html` | explanation pages in Dutch |
+| `web/uitleg/*.html`, `web/uitleg/en/*.html` | explanation pages in Dutch and English |
 | `web/build_tiles.py` | `web/data/3.pmtiles` from `<Province>_gebieden.gpkg` and `<Province>_woningen.gpkg` |
 | `web/build_tiles_30_300.py` | `web/data/30-300.pmtiles` from the FME results and the 3's areas |
 | `web/build_tiles_groen.py` | `web/data/groen.pmtiles`: the 300's parks and woods, from the workbench's green input (`data/fme_input/groenvoorzieningen/groenkaart.gdb`) |

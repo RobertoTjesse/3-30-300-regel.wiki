@@ -9,7 +9,7 @@ The **3-30-300 rule** (Konijnendijk, 2023) asks for green close to where people 
 | **300** | a park within 300 m of every home | home within a 5-minute walk (Valhalla isochrone) of an entrance of a park or wood >= 300 m² |
 
 All three are computed for the province of **Zuid-Holland** and shown together on one web map, per gemeente, wijk, buurt and home:
-**https://robertotjesse.github.io/3-30-300-regel/** (explanation pages in Dutch under `/uitleg/`).
+**https://robertotjesse.github.io/3-30-300-regel/** (in Dutch, with an English version: [map](https://robertotjesse.github.io/3-30-300-regel/?lang=en), explanation pages under `/uitleg/` and `/uitleg/en/`).
 
 ## Results for Zuid-Holland at a glance
 
