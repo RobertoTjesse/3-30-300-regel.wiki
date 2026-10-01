@@ -5,7 +5,6 @@
 | Issue | Status |
 |---|---|
 | [#1 Tree status](https://github.com/RobertoTjesse/3-30-300-regel/issues/1) | 21% of the counted trees are marked "disappeared, small tree" in the source register (`current_st`), 3% "not seen once". All statuses count now; whether to exclude them is open. |
-| [#2 ArcGIS comparison](https://github.com/RobertoTjesse/3-30-300-regel/issues/2) | Main cause found (the benchmark's observer height, see [[Validation against ArcGIS]]); the remaining difference is still being looked into. |
 | The 30: missing values | An FME bug (2023 codes looked up in the 2022 CBS map), not missing crown data. Fixed by the planned open-source version. See [[The 30 - canopy cover]]. |
 | The 30: double counting | A crown across a buurt boundary counts fully in both buurten. |
 | The 300: 300 m² threshold | Far below the WHO's 1 ha; results are more favourable than under the strict norm. |
@@ -21,6 +20,7 @@
 
 ## Resolved
 
+- **2026-10-01**: [#2 ArcGIS comparison](https://github.com/RobertoTjesse/3-30-300-regel/issues/2) closed. The benchmark saw more trees because its observer sat at 2 x RASTERVALU; with the same DEM and observers ArcGIS and GDAL agree. See [[Validation against ArcGIS]].
 - **2026-09-07**: 12 of 52 municipality DEMs were mostly exactly 0 without a NoData flag (a flat surface, so the viewshed saw everything). Re-exported from the SDE source (`indicator_3_bomen/sde_reexport/`).
 - **2026-09-08 / 09-27**: NoData in the DEM was read as real terrain by `ViewshedGenerate` (phantom cliffs). Stage 1 now fills every tile.
 - **2026-09-27**: `observerHeight` is added to the DEM value at the observer's pixel; it was passed as an absolute height, placing observers 1.4-2x too high. Fixed and all municipalities rerun.

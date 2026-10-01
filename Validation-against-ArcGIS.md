@@ -1,6 +1,6 @@
 # Validation against ArcGIS
 
-An earlier Delft result made with ArcGIS Pro's **Visibility** tool (`visibility_Delft`, the "benchmark") saw far more trees than this pipeline. The comparison is tracked in [issue #2](https://github.com/RobertoTjesse/3-30-300-regel/issues/2).
+An earlier Delft result made with ArcGIS Pro's **Visibility** tool (`visibility_Delft`, the "benchmark") saw far more trees than this pipeline. The comparison was tracked in [issue #2](https://github.com/RobertoTjesse/3-30-300-regel/issues/2), closed on 2026-10-01: the cause is the benchmark's observer height.
 
 ## What was found
 
@@ -14,9 +14,11 @@ An earlier Delft result made with ArcGIS Pro's **Visibility** tool (`visibility_
 | Original benchmark (2 x RASTERVALU) | 6.16 | 69.5% |
 | This pipeline (canopy-top observer) | 4.57 | 60.4% |
 
-## Still open
+4. **A whole study area reproduced.** Molenbuurt, Delft (BU05031407), with the colleague's own AHN5 DSM and tree layer: Visibility with the benchmark's settings gives the same count as `visibility_Delft` on 100.0% of the 515,056 land cells. GDAL with the same observers gives the same >= 3-trees verdict on 98.3% of cells (the same count on 79.2%).
 
-The remaining difference with this pipeline comes from its canopy-top observer (a median ~2 m higher than point + 1 m) and its own DEM. Whether that fully explains it is still being looked into (issue #2).
+## The remaining difference
+
+The pipeline still sees more than the corrected benchmark (4.57 vs 3.28 trees). That is a choice of inputs, not an error: the pipeline puts the observer at the canopy top (a median ~2 m higher than point + 1 m) and runs on its own AHN4 DEM. With the same DEM and observers the two engines agree (point 4).
 
 ## Practical notes
 
