@@ -15,5 +15,6 @@
 - [[Validation against ArcGIS]]
 - [[QGIS validation project]]
 - [[Known issues]]
+- [[Benchmarks and hardware]]
 
 [Web map](https://robertotjesse.github.io/3-30-300-regel/) · [Repository](https://github.com/RobertoTjesse/3-30-300-regel)
