@@ -9,8 +9,8 @@ All runs below were made on one Windows workstation, a virtual machine:
 | | |
 |---|---|
 | Type | VMware virtual machine (VMware7,1) |
-| CPU | Intel Xeon Platinum 8380 @ 2.30 GHz, **6 cores / 6 threads** |
-| Memory | **64 GB** RAM |
+| CPU | Intel Xeon Platinum 8380 @ 2.30 GHz, 6 cores / 6 threads |
+| Memory | 64 GB RAM |
 | Disks | two virtual SSDs of 100 GB: `C:` (system, 5 GB free) and `D:` (repository and data, 18 GB free on 2026-10-04) |
 | Network share | `R:`: the elevation models and trees per municipality (119 GB), read in place, never copied |
 | OS | Windows 11 Enterprise (10.0.22631) |
@@ -20,9 +20,9 @@ Free disk space is the tightest limit: large intermediate files (a province-wide
 
 ## The 3: visible trees
 
-Settings: tiles of 500 m (1000 px) with a 35 m halo, **4 worker processes** (`NUM_WORKERS`), radius 30 m; see [[The 3 - visible trees]].
+Settings: tiles of 500 m (1000 px) with a 35 m halo, 4 worker processes (`NUM_WORKERS`), radius 30 m; see [[The 3 - visible trees]].
 
-**Full province run, 27–28 September 2026** (Zuid-Holland, 52 municipalities): from 21:03 to 05:45, **8 h 42 min wall clock**, as two queues of municipalities side by side. Process time per stage (latest run per municipality):
+Full province run, 27-28 September 2026 (Zuid-Holland, 52 municipalities): from 21:03 to 05:45, 8 h 42 min wall clock, as two queues of municipalities side by side. Process time per stage (latest run per municipality):
 
 | Stage | Total | Median per municipality | Fastest | Slowest | Volume |
 |---|---:|---:|---|---|---|
@@ -32,11 +32,11 @@ Settings: tiles of 500 m (1000 px) with a 35 m halo, **4 worker processes** (`NU
 | 4. Score homes (`04_score_buildings.py`) | 1.1 h | 38 s | Zoeterwoude, 11 s | Zuidplas, 22 min | 978,428 residential buildings |
 | 5–6. Province and areas | not logged | | | | 50 gemeenten, 518 wijken, 2,509 buurten |
 
-- **Tiling takes longer than the viewsheds.** It reads the elevation model from the network share and fills its holes (water, under bridges); which of the two costs most was not measured separately. Goeree-Overflakkee is the largest municipality (4,410 tiles, much of it water).
+- Tiling takes longer than the viewsheds. It reads the elevation model from the network share and fills its holes (water, under bridges); which of the two costs most was not measured separately. Goeree-Overflakkee is the largest municipality (4,410 tiles, much of it water).
 - The 13.5 million viewsheds are more than the 5.2 million trees: a tree near a tile edge is computed in every tile whose halo it falls in.
 - Viewsheds run at roughly 1,000 trees per second per municipality with 4 workers (the per-municipality figures are in `BENCHMARKS.md`).
 
-**Input downloads** (`download_bag_pdok.py`, PDOK WFS, 204 blocks of 5 km per layer): BAG buildings 2.2 million in 10 min, addresses 2.3 million in 12 min.
+Input downloads (`download_bag_pdok.py`, PDOK WFS, 204 blocks of 5 km per layer): BAG buildings 2.2 million in 10 min, addresses 2.3 million in 12 min.
 
 ## The 30: canopy cover from BKB 2024
 
@@ -44,11 +44,12 @@ Settings: tiles of 500 m (1000 px) with a 35 m halo, **4 worker processes** (`NU
 
 | Measurement | Result |
 |---|---|
-| Reading one 1 km × 1 km window (4000 × 4000 px, 16 MB) | 0.04–0.06 s |
-| Delft, 91 buurten, 48 tiles, 5 workers | **3 s** |
+| Reading one 1 km × 1 km window (4000 × 4000 px, 16 MB) | 0.04-0.06 s |
+| Delft, 91 buurten, 48 tiles, 5 workers | 3 s |
+| Zuid-Holland, 2,509 buurten, 6,225 tiles, 5 workers | 3.6 min (counting 185 s; fetching the CBS land area once and writing the rest) |
 | Memory per worker | ~100 MB (by design: 16 MB raster window, 64 MB area grid, masks) |
 
-The whole raster would be 1.9 TB in memory, so it is never read at once. Zuid-Holland is about 7,500 tiles of 1 km; at Delft's rate that is a matter of minutes.
+The whole raster would be 1.9 TB in memory, so it is never read at once.
 
 The FME version of the 30 (NEO crowns, SQL Server) was run once by a colleague; its run time was not recorded.
 
