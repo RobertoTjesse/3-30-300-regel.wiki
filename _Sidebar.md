@@ -16,5 +16,6 @@
 - [[QGIS validation project]]
 - [[Known issues]]
 - [[Benchmarks and hardware]]
+- [[Speed test: ArcGIS against GDAL|Speed test ArcGIS against GDAL]]
 
 [Web map](https://robertotjesse.github.io/3-30-300-regel/) · [Repository](https://github.com/RobertoTjesse/3-30-300-regel)
