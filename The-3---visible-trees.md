@@ -6,6 +6,34 @@ Here a tree counts as visible from a point when there is a free line of sight fr
 
 The 3 is open source: Python and GDAL, in [`indicator_3_bomen/`](https://github.com/RobertoTjesse/3-30-300-regel/tree/master/indicator_3_bomen).
 
+## Step by step
+
+The animations below follow one block of row houses in Delft, 110 by 110 m. `indicator_3_bomen/etl/explainer_gifs.py` makes them with the pipeline's own functions. For all 132 buildings with homes in the block, its scores equal those in `Delft_woningen.gpkg`.
+
+### 1. Input
+
+The surface model, the buildings with homes and the NEO tree points. Trees marked "disappeared, small tree" or "not seen once, small tree" are left out.
+
+![Surface model, buildings and tree points of a Delft block; the trees left out are crossed](images/3-1-input.gif)
+
+### 2. One tree
+
+The observer sits on the canopy top. For every cell within 30 m, GDAL checks whether the tree top can see the eyes of a person standing there (1.8 m). The side view shows the lines of sight along the red ray.
+
+![One tree's viewshed, swept ray by ray, with a side view of the lines of sight](images/3-2-one-tree.gif)
+
+### 3. All trees
+
+Each tree adds 1 to every cell it can see. Trees up to 30 m outside the block count too.
+
+![The viewsheds of all trees added up into a count per 0.5 m cell](images/3-3-add-up.gif)
+
+### 4. Score per home
+
+A home's score is the highest count in a 1.5 m ring outside its facade, coloured with the map's classes.
+
+![The facade ring of three homes, their highest count, and all homes coloured by class](images/3-4-score.gif)
+
 ## Pipeline
 
 | Stage | Script | What it does |
@@ -24,6 +52,7 @@ The 3 is open source: Python and GDAL, in [`indicator_3_bomen/`](https://github.
 | Radius 30 m | The rule gives no distance. 30 m is the radius of the earlier 3 analysis, and at that distance a tree is still clearly recognisable as a tree. |
 | Raw surface model (AHN4 DSM, 0.5 m) | Buildings, hedges and crowns have to be able to block the view. In a terrain model everything is open. |
 | Observer at the canopy top | This is the highest surface point within 1.5 m of the tree, ignoring roofs. At the exact tree point the observer sits inside its own crown, which blocks its view: in Delft, 35.5% of the trees then saw almost nothing. |
+| Leave out disappeared and small trees | NEO marks 24.5% of the tree points as "disappeared, small tree" or "not seen once, small tree" (`current_st`). Counting a tree that is gone would make a home pass the rule wrongly, so these points are skipped. In Delft this lowers the homes with 3 or more visible trees from 94.9% to 88.1%. |
 | Height check of 0-35 m above local ground | The DSM has no point classification, so a power line or roof edge could be taken for a crown. Implausible trees (fewer than 1 in 80,000) get a fixed 1.7 m instead. |
 | Target height 1.8 m | The eye height of a standing person. |
 | Score = maximum in a 1.5 m ring around the facade | Inside the footprint the surface model is the roof. The maximum, because the rule asks whether you see trees from your home, not from every window. |
@@ -49,6 +78,7 @@ All in `indicator_3_bomen/etl/config.py`:
 | `TARGET_HEIGHT` | 1.8 m |
 | `FACADE_RING_M` | 1.5 m |
 | `TILE_PIXELS` / `TILE_BUFFER_PX` | 1000 px (500 m) / 70 px (35 m) |
+| `TREE_STATUSES_EXCLUDED` | "disappeared, small tree", "not seen once, small tree" (an empty tuple counts every tree) |
 | `OWN_CROWN_RADIUS` | 0, off (removing the tree's own crown changed the verdict for only 0.1% of Delft's buildings) |
 
 Every design decision is explained in [`ARCHITECTURE.md`](https://github.com/RobertoTjesse/3-30-300-regel/blob/master/indicator_3_bomen/ARCHITECTURE.md).

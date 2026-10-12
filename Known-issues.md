@@ -4,7 +4,7 @@
 
 | Issue | Status |
 |---|---|
-| [#1 Tree status](https://github.com/RobertoTjesse/3-30-300-regel/issues/1) | 21% of the counted trees are marked "disappeared, small tree" in the source register (`current_st`), 3% "not seen once". All statuses count for now; whether to exclude them is open. |
+| [#1 Tree status](https://github.com/RobertoTjesse/3-30-300-regel/issues/1) | Since 2026-10-08 the 3 leaves out the trees that NEO marks as "disappeared, small tree" (21%) or "not seen once, small tree" (3%). Fewer trees means fewer homes pass, which is safer than counting trees that may be gone. Still open: the province rerun, and checking with NEO what the statuses mean. |
 | The 30: land area in whole hectares | CBS rounds the land area to whole hectares, which can shift the percentage of a small buurt by a few points. |
 | The 300: 300 m² threshold | Far below the WHO's 1 ha, so results are more favourable than under the strict norm. |
 
