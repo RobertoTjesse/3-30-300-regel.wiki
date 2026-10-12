@@ -15,7 +15,7 @@ All three are computed for the province of Zuid-Holland and shown on one web map
 
 | | Result |
 |---|---|
-| 3 | 94.7% of homes see at least 3 trees and 2.0% see none (1.8 million homes in 978,428 buildings; 5.2 million trees) |
+| 3 | 85.9% of homes see at least 3 trees and 5.0% see none (1.8 million homes in 978,428 buildings; 3.9 million of the 5.2 million trees, without the disappeared and small ones) |
 | 30 | 8.1% of the land lies under a crown. No municipality reaches 30% (Wassenaar comes closest, 27.9%; the lowest is Kaag en Braassem, 2.5%); 102 of the 2,509 buurten do |
 | 300 | 78.9% of homes are within a 5-minute walk of green, 99.2% within 15 minutes |
 
