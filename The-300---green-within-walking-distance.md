@@ -34,6 +34,58 @@ The workbench [`indicator_300_park/fme/300_2025 regel.fmw`](https://github.com/R
 - Green without paths, such as an open lawn by the street, gets no entrance and does not count.
 - The BAG used here (2025) differs from the 3's (2026), so home counts per area can differ slightly.
 
-## Planned: open source
+## In development: open source
 
-Green from OSM and TOP10NL with the same filters (and 1 ha as an option), entrances with GDAL, 5- and 15-minute pedestrian isochrones from a local Valhalla, and homes from the same BAG download as the 3. See [`IMPROVEMENTS.md`](https://github.com/RobertoTjesse/3-30-300-regel/blob/master/indicator_3_bomen/IMPROVEMENTS.md).
+A new calculation in Python, [`indicator_300_park/etl/`](https://github.com/RobertoTjesse/3-30-300-regel/tree/master/indicator_300_park), has been tested on Delft. It gives every home a walking distance in metres to the nearest park entrance, instead of only inside or outside a zone, so 300 m, 5 minutes and 15 minutes become filters on the same result. The map still shows the FME result.
+
+The pipeline:
+
+1. `01_prepare.py` takes the parks, finds the entrances and builds the walking network from the Geofabrik OSM extract, cut at every shared OSM node so a path on a bridge does not meet the street below. An entrance is where a walkable way crosses the park edge, or an OSM gate or entrance on the edge. A park with neither gets points every 25 m along its edge wherever a walkable way runs within 10 m, so an open lawn by the street now counts. Homes are the BAG addresses of the 3.
+2. `02_valhalla.py` computes the distances with a local Valhalla (the pyvalhalla package, no server or Docker).
+3. `03_grass.py` computes them a second time with GRASS `v.net.distance`, which comes with QGIS.
+4. `04_compare.py` puts both side by side with the isochrone method and the old FME result.
+
+### Expansion
+
+Valhalla's *expansion* returns every street and path you reach on foot from a point, with the walking distance to each piece. Here it is from the Provinciehuis on the Zuid-Hollandplein in The Hague:
+
+![Every street and path within a 15-minute walk from the Provinciehuis, coloured by walking distance](images/300-expansion.png)
+
+The pipeline runs an expansion from every park entrance and keeps the shortest distance per junction, over all entrances and both directions of every street. Valhalla's `locate` tells which street each home is on. A home gets the shorter of two walks: along its own street to one of its junctions, or via the nearest point on any street the expansion reached. Either way the straight line from the home to the street is added. The second option is needed because the expansion never walks into private or destination-only roads, while a home can lie on one.
+
+### Why no more zones
+
+The old calculation drew an isochrone polygon around the streets reached and counted every home inside it. The polygon also covers the inside of blocks, water and railway land, which the walk goes round:
+
+![The streets within 425 m of the Provinciehuis and the much wider 5-minute isochrone around them](images/300-isochroon.png)
+
+In Delft, 94.4% of homes lie inside Valhalla's 300 m zones, but 87.0% are really within a 300 m walk.
+
+### GRASS against Valhalla
+
+Both engines get the same entrances, homes and OSM data. Delft, 55,123 homes:
+
+| Method | Within 300 m | Within 5 min (425 m) |
+|---|---|---|
+| GRASS, all walkable ways | 91.5% | 98.9% |
+| GRASS without cycle paths and bridleways | 84.7% | 96.3% |
+| Valhalla, expansion | 87.0% | 97.2% |
+| Valhalla, isochrones (zones) | 94.4% | 98.4% |
+| Old FME calculation (zones, per building) | not computed | 94.6% |
+
+For 56% of homes the two distances differ by 10 m or less, for 83% by 50 m or less.
+
+![Walking distance per home, GRASS against Valhalla](images/300-vergelijking-spreiding.png)
+
+The large differences come from two choices in the walking network:
+
+- **Cycle paths.** Valhalla's pedestrian profile does not walk on cycle paths; GRASS uses every walkable way in the network, cycle paths included. Dutch traffic law allows walking on a cycle path where there is no pavement or footpath. Valhalla walked none of 89% of the cycle paths around Delft, against 6 to 18% of the other road types. With GRASS also leaving cycle paths out (`GRASS_EXCLUDE=cycleway,bridleway`), the share of homes where Valhalla's walk is more than 50 m longer drops from 12% to 3%.
+- **Private roads.** Valhalla can reach a home over its own private road; the GRASS network leaves `access=private` out. Without cycle paths, Valhalla therefore comes out slightly more favourable (87.0 against 84.7% within 300 m).
+
+![A home in Delft: GRASS crosses the water over a cycle bridge, Valhalla walks round](images/300-fietspad-voorbeeld.png)
+
+![Where GRASS and Valhalla disagree on 300 m in Delft](images/300-vergelijking-kaart.png)
+
+Over three quarters of the homes that only GRASS puts within 300 m drop out when GRASS leaves cycle paths out. Still to decide: whether cycle paths count as walking routes. After that the calculation can run for the whole province.
+
+Run times for Delft: preparation 16 s, Valhalla 2.5 min, GRASS 1 min. Linking every home to the network inside GRASS (`v.net connect`) took 20 minutes for Delft alone, so GRASS computes the distance to every junction and the homes are placed on the network afterwards in Python, the same way as for Valhalla.
