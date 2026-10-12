@@ -13,6 +13,7 @@
 **Background**
 - [[Data sources]]
 - [[Validation against ArcGIS]]
+- [[Comparison with Cobra Groeninzicht]]
 - [[QGIS validation project]]
 - [[Known issues]]
 - [[Benchmarks and hardware]]
