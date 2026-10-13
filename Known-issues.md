@@ -6,6 +6,7 @@
 |---|---|
 | The 30: land area in whole hectares | CBS rounds the land area to whole hectares, which can shift the percentage of a small buurt by a few points. |
 | The 300: 300 m² threshold | Far below the WHO's 1 ha, so results are more favourable than under the strict norm. |
+| The open 300: water in the green | TOP10NL natuurgebied and nationaal park include open water (Haringvliet, Voordelta, Biesbosch), so a path along such a shore becomes a park entrance. To be cut out before the map moves to the open calculation. |
 
 ## Caveats of the 3
 

@@ -17,7 +17,7 @@ All three are computed for the province of Zuid-Holland and shown on one web map
 |---|---|
 | 3 | 85.9% of homes see at least 3 trees and 5.0% see none (1.8 million homes in 978,428 buildings; 3.9 million of the 5.2 million trees, without the disappeared and small ones) |
 | 30 | 8.1% of the land lies under a crown. No municipality reaches 30% (Wassenaar comes closest, 27.9%; the lowest is Kaag en Braassem, 2.5%); 102 of the 2,509 buurten do |
-| 300 | 78.9% of homes are within a 5-minute walk of green, 99.2% within 15 minutes |
+| 300 | On the map (FME): 78.9% of homes are within a 5-minute walk of green, 99.2% within 15 minutes. The new open calculation, with stricter green and a walking distance per home: 36.8% within 300 m, 56.1% within 5 minutes |
 
 ## Pages
 
@@ -26,7 +26,7 @@ All three are computed for the province of Zuid-Holland and shown on one web map
 | [[Getting started]] | install, configure and run everything |
 | [[The 3 - visible trees]] | method, choices, pipeline stages |
 | [[The 30 - canopy cover]] | method (BKB 2024 per area), results, comparison with the earlier FME calculation |
-| [[The 300 - green within walking distance]] | method, isochrones, entrances |
+| [[The 300 - green within walking distance]] | method, entrances, walking distance with GRASS and Valhalla, comparison with FME |
 | [[Data sources]] | every input, its source and date |
 | [[Validation against ArcGIS]] | how the 3 was checked, and what was found |
 | [[Web map and publishing]] | the map, the tile files, publishing to GitHub Pages |

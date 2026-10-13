@@ -14,7 +14,7 @@ All runs below were made on one Windows workstation, a virtual machine:
 | Disks | two virtual SSDs of 100 GB: `C:` (system, 5 GB free) and `D:` (repository and data, 18 GB free on 2026-10-04) |
 | Network share | `R:`: the elevation models and trees per municipality (119 GB), read in place, never copied |
 | OS | Windows 11 Enterprise (10.0.22631) |
-| Software | QGIS LTR / OSGeo4W: Python 3.12.13, GDAL 3.12.2, NumPy 2.4.2; ArcGIS Pro 3.6.1 (comparisons only); FME (the 30 and the 300) |
+| Software | QGIS LTR / OSGeo4W: Python 3.12.13, GDAL 3.12.2, NumPy 2.4.2, GRASS 8.4.2; Valhalla 3.9.1 via pyvalhalla (the 300, as a check); ArcGIS Pro 3.6.1 (comparisons only); FME (the earlier 30 and 300) |
 
 Free disk space is the tightest limit: large intermediate files (a province-wide clip of a raster, all viewshed tiles at once) do not fit, so every step works in tiles and deletes its intermediates. Province-wide, the viewshed tiles of the 3 would need ~250 GB; `run_all_municipalities.sh` therefore deletes a municipality's tiles once its result is written.
 
@@ -55,7 +55,19 @@ The FME version of the 30 (NEO crowns, SQL Server) was run once by a colleague; 
 
 ## The 300: walking distance to green
 
-Made with FME, PostGIS and a local Valhalla isochrone calculator (27,111 entrances, 5- and 15-minute isochrones); run times were not recorded. See [[The 300 - green within walking distance]].
+The map's 300 was made with FME, PostGIS and a local Valhalla isochrone calculator (27,111 entrances, 5- and 15-minute isochrones); run times were not recorded.
+
+The open calculation (`indicator_300_park/etl/`, logged in `logs/300_benchmark.csv`), whole province: 1,891 green areas, 11,270 entrances, 1,797,970 homes, 835,427 network segments.
+
+| Step | GRASS | Valhalla |
+|---|---|---|
+| Green, entrances, network, homes (`01_prepare.py`, shared) | 7.7 min | |
+| Walking network (once per OSM extract) | part of the next step | 43 s |
+| Green: distance to every junction / expansion and isochrones | 18.5 min | 10.5 min |
+| Homes: 1.8 million addresses | 4.8 min | 12.1 min |
+| Comparison and figures (`04_compare.py`, shared) | 19 min | |
+
+Delft (55,123 homes) takes about a minute per engine. See [[The 300 - green within walking distance]].
 
 ## The web map tiles
 

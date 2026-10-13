@@ -18,6 +18,9 @@ Everything under `data/` is gitignored, so no large file ends up in the reposito
 | Buurten and land area (earlier 30, for comparison) | CBS Wijk- en Buurtkaart 2023 | 2023 | — |
 | Parks and woods | OpenStreetMap and TOP10NL (`groenkaart.gdb`, layer `groen_uit_osm_top10_2024`) | 2024 | 300 |
 | Paths and roads (entrances) | OpenStreetMap, Geofabrik extract Zuid-Holland (`gis_osm_roads_free_1.shp`) | 2025 | 300 |
+| Parks (open 300) | Provincial voorzieningen map, layer `parken_vlakken` (OpenStreetMap and TOP10NL), `data/raw/voorzieningen/` | peildatum 17 September 2025 | 300 (open) |
+| Green kinds (open 300) | TOP10NL functioneel gebied: park, recreatiegebied, natuurgebied, nationaal park, landgoed, heemtuin, botanische tuin, begraafplaats, volkstuinen; `data/raw/top10_groen/`, `data/raw/top10_recreatiegebieden/` | 2025 | 300 (open) |
+| Walking network (open 300) | OpenStreetMap, Geofabrik extract `zuid-holland-latest.osm.pbf`, `data/raw/osm/` | 12 October 2026 | 300 (open) |
 
 ## Where the files are
 
