@@ -4,7 +4,6 @@
 
 | Issue | Status |
 |---|---|
-| [#1 Tree status](https://github.com/RobertoTjesse/3-30-300-regel/issues/1) | Since 2026-10-08 the 3 leaves out the trees that NEO marks as "disappeared, small tree" (21%) or "not seen once, small tree" (3%). Fewer trees means fewer homes pass, which is safer than counting trees that may be gone. The province was rerun on 2026-10-08/09: 85.9% of homes now see 3 or more trees, against 94.7% before. Still open: checking with NEO what the statuses mean. |
 | The 30: land area in whole hectares | CBS rounds the land area to whole hectares, which can shift the percentage of a small buurt by a few points. |
 | The 300: 300 m² threshold | Far below the WHO's 1 ha, so results are more favourable than under the strict norm. |
 
@@ -19,6 +18,7 @@
 
 ## Resolved
 
+- 2026-10-13: [#1 Tree status](https://github.com/RobertoTjesse/3-30-300-regel/issues/1) closed. The 3 leaves out the trees that NEO marks as "disappeared, small tree" (21%) or "not seen once, small tree" (3%): better to miss a tree than to count one that may be gone. In the province 85.9% of homes now see 3 or more trees, against 94.7% before. NEO never confirmed what the statuses mean; if the trees are still there, an empty `TREE_STATUSES_EXCLUDED` and a rerun of stages 2-6 restore the old count.
 - 2026-10-04: the 30 is now computed from BKB 2024 (Friedenau Society) on the map's own CBS 2025 areas. That ends the earlier FME calculation's missing values (2023 codes looked up in the 2022 CBS map) and its double counting of crowns on buurt boundaries. See [[The 30 - canopy cover]].
 - 2026-10-01: [#2 ArcGIS comparison](https://github.com/RobertoTjesse/3-30-300-regel/issues/2) closed. The benchmark saw more trees because its observer sat at 2 x RASTERVALU. With the same DEM and observers, ArcGIS and GDAL agree. See [[Validation against ArcGIS]].
 - 2026-09-07: 12 of 52 municipality DEMs were mostly exactly 0 without a NoData flag, a flat surface on which the viewshed saw everything. They were re-exported from the SDE source (`indicator_3_bomen/sde_reexport/`).
