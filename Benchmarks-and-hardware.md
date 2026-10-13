@@ -55,30 +55,30 @@ The FME version of the 30 (NEO crowns, SQL Server) was run once by a colleague; 
 
 ## The 300: walking distance to green
 
-The map's 300 was made with FME, PostGIS and a local Valhalla isochrone calculator (27,111 entrances, 5- and 15-minute isochrones); run times were not recorded.
+Until 13 October 2026 the map's 300 was made with FME, PostGIS and a local Valhalla isochrone calculator; run times were not recorded.
 
-The open calculation (`indicator_300_park/etl/`, logged in `logs/300_benchmark.csv`), whole province: 1,891 green areas, 11,270 entrances, 1,797,970 homes, 835,427 network segments.
+The current calculation (`indicator_300_park/etl/`, logged in `logs/300_benchmark.csv`), whole province: 3,660 green areas, 14,924 entrances, 1,797,970 homes, 835,427 network segments.
 
-| Step | GRASS | Valhalla |
-|---|---|---|
-| Green, entrances, network, homes (`01_prepare.py`, shared) | 7.7 min | |
-| Walking network (once per OSM extract) | part of the next step | 43 s |
-| Green: distance to every junction / expansion and isochrones | 18.5 min | 10.5 min |
-| Homes: 1.8 million addresses | 4.8 min | 12.1 min |
-| Comparison and figures (`04_compare.py`, shared) | 19 min | |
+| Step | Time |
+|---|---|
+| Green, water, entrances, network, homes (`01_prepare.py`, GDAL) | 8.3 min |
+| Distance to every junction (GRASS) | 18.1 min |
+| 1.8 million homes (GRASS result) | 4.6 min |
+| Map tiles (`build_tiles_30_300.py`, `build_tiles_groen.py`) | 15 min |
+| The check with Valhalla: network, expansion, homes | 0.7 + 13.4 + 12.2 min |
+| The check: comparison and figures (`04_compare.py`) | 19 min |
 
-Delft (55,123 homes) takes about a minute per engine. See [[The 300 - green within walking distance]].
+Delft (55,123 homes) takes about a minute. See [[The 300 - green within walking distance]].
 
 ## The web map tiles
 
 | Script | Output | Time |
 |---|---|---|
-| `web/build_tiles_30_300.py` | `30-300.pmtiles` (87 MB): writing the tiles | 6 min (plus reading 970,529 buildings and summarising per area beforehand) |
-| | `looptijd.pmtiles` (7.5 MB) | 20 s |
-| `web/build_tiles_groen.py` | `groen.pmtiles` (6.9 MB, 20,973 parks and woods) | a few minutes |
+| `web/build_tiles_30_300.py` | `30-300.pmtiles` (96 MB, 978,428 buildings) and `looptijd.pmtiles` (5 MB) | 15 min |
+| `web/build_tiles_groen.py` | `groen.pmtiles` (4 MB, 3,660 green areas) | 7 s |
 | `web/build_tiles.py` | `3.pmtiles` (85 MB) | not logged |
 
-Each tile file must stay under GitHub's 100 MB file limit. When the green was still part of `30-300.pmtiles` (zoom 11–16), writing took 16 min and the file grew to 117 MB; that is why the parks and woods, and later the walking zones, got files of their own.
+Each tile file must stay under GitHub's 100 MB file limit. When the green was still part of `30-300.pmtiles` (zoom 11–16), writing took 16 min and the file grew to 117 MB; that is why the green, and later the walking zones, got files of their own.
 
 ## ArcGIS (arcpy) against GDAL
 

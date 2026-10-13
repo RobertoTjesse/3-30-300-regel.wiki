@@ -12,15 +12,12 @@ Everything under `data/` is gitignored, so no large file ends up in the reposito
 | Land area per buurt, wijk and gemeente | CBS Wijk- en Buurtkaart 2025 via PDOK (`oppervlakteLandInHa`, whole hectares) | 2025 | 30 |
 | Crown polygons (earlier 30, for comparison) | NEO `BOMEN_KRONEN` (purchased) | not recorded | — |
 | Buildings and addresses | BAG via PDOK (`download_bag_pdok.py`) | 27 September 2026 | 3 |
-| Buildings with a woonfunctie | BAG, provincial copy (SDE `TOPOGRAFIE.BAG_PAND_PZH`), read during the FME run | 9 December 2025 | 300 |
 | Gemeente and provincie boundaries | Bestuurlijke gebieden (Kadaster) via PDOK | 28 September 2026 | 3, 30, 300 |
 | Wijken and buurten | CBS Wijk- en Buurtkaart 2025 via PDOK | 2025 | 3, 30, 300 (map) |
 | Buurten and land area (earlier 30, for comparison) | CBS Wijk- en Buurtkaart 2023 | 2023 | — |
-| Parks and woods | OpenStreetMap and TOP10NL (`groenkaart.gdb`, layer `groen_uit_osm_top10_2024`) | 2024 | 300 |
-| Paths and roads (entrances) | OpenStreetMap, Geofabrik extract Zuid-Holland (`gis_osm_roads_free_1.shp`) | 2025 | 300 |
-| Parks (open 300) | Provincial voorzieningen map, layer `parken_vlakken` (OpenStreetMap and TOP10NL), `data/raw/voorzieningen/` | peildatum 17 September 2025 | 300 (open) |
-| Green kinds (open 300) | TOP10NL functioneel gebied: park, recreatiegebied, natuurgebied, nationaal park, landgoed, heemtuin, botanische tuin, begraafplaats, volkstuinen; `data/raw/top10_groen/`, `data/raw/top10_recreatiegebieden/` | 2025 | 300 (open) |
-| Walking network (open 300) | OpenStreetMap, Geofabrik extract `zuid-holland-latest.osm.pbf`, `data/raw/osm/` | 12 October 2026 | 300 (open) |
+| Parks | Provincial voorzieningen map, layer `parken_vlakken` (OpenStreetMap and TOP10NL), `data/raw/voorzieningen/` | peildatum 17 September 2025 | 300 |
+| Other green | TOP10NL functioneel gebied: park, recreatiegebied, natuurgebied, nationaal park, landgoed, heemtuin, botanische tuin, begraafplaats, volkstuinen; `data/raw/top10_groen/`, `data/raw/top10_recreatiegebieden/` | 2025 | 300 |
+| Walking network | OpenStreetMap, Geofabrik extract `zuid-holland-latest.osm.pbf`, `data/raw/osm/` | 12 October 2026 | 300 |
 
 ## Where the files are
 
@@ -30,8 +27,9 @@ Everything under `data/` is gitignored, so no large file ends up in the reposito
 | `data/interim/` | `province_dem.vrt`, `province_trees.gpkg` (5.2 million trees), BAG buildings and addresses, gemeenten, provincies, wijken, buurten; tiles during a run |
 | `data/processed/` | `<name>_viewshed.tif`, `<name>_woningen.gpkg`, `ZuidHolland_woningen.gpkg`, `ZuidHolland_gebieden.gpkg`, `ZuidHolland_kroonbedekking.csv` (the 30), summary CSVs; `experiments/` |
 | `data/raw/` | `bkb_2024.tif`, the crown raster of the 30 (9.2 GB) |
-| `data/fme_output/` | FME results: `300.gdb` (300); `30_regel_v2.gdb`, the earlier 30, kept for comparison |
-| `data/fme_input/` | FME inputs for the 300; the map's green areas are read from `groenvoorzieningen/groenkaart.gdb` (`config.FME_INPUT_DIR`) |
+| `data/raw/voorzieningen/`, `top10_groen/`, `top10_recreatiegebieden/`, `osm/` | the green of the 300 and the OpenStreetMap extract |
+| `data/fme_output/` | the earlier FME results (`300.gdb`, `30_regel_v2.gdb`), kept for comparison |
+| `data/fme_input/` | inputs of the earlier FME 300 |
 | `web/data/` | `3.pmtiles`, `30-300.pmtiles`, `looptijd.pmtiles`, `groen.pmtiles` (published on `gh-pages` only) |
 
 ## Dates

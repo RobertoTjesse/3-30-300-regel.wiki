@@ -6,7 +6,7 @@
 |---|---|
 | The 30: land area in whole hectares | CBS rounds the land area to whole hectares, which can shift the percentage of a small buurt by a few points. |
 | The 300: 300 m² threshold | Far below the WHO's 1 ha, so results are more favourable than under the strict norm. |
-| The open 300: water in the green | TOP10NL natuurgebied and nationaal park include open water (Haringvliet, Voordelta, Biesbosch), so a path along such a shore becomes a park entrance. To be cut out before the map moves to the open calculation. |
+| The 300: green without an entrance | 1,063 green areas in the province (1.7% of the green) get no entrance: mostly nature islets left by the water cut, and about 230 parks, allotments and cemeteries where the nearest street is just too far. [#3](https://github.com/RobertoTjesse/3-30-300-regel/issues/3) |
 
 ## Caveats of the 3
 
@@ -19,6 +19,7 @@
 
 ## Resolved
 
+- 2026-10-13: the 300 moved from FME to GRASS (QGIS), with a walking distance per home. Open water (Haringvliet, Voordelta, Biesbosch: 103,076 ha) is cut out of the green, so a path along a shore is no longer a park entrance. See [[The 300 - green within walking distance]].
 - 2026-10-13: [#1 Tree status](https://github.com/RobertoTjesse/3-30-300-regel/issues/1) closed. The 3 leaves out the trees that NEO marks as "disappeared, small tree" (21%) or "not seen once, small tree" (3%): better to miss a tree than to count one that may be gone. In the province 85.9% of homes now see 3 or more trees, against 94.7% before. NEO never confirmed what the statuses mean; if the trees are still there, an empty `TREE_STATUSES_EXCLUDED` and a rerun of stages 2-6 restore the old count.
 - 2026-10-04: the 30 is now computed from BKB 2024 (Friedenau Society) on the map's own CBS 2025 areas. That ends the earlier FME calculation's missing values (2023 codes looked up in the 2022 CBS map) and its double counting of crowns on buurt boundaries. See [[The 30 - canopy cover]].
 - 2026-10-01: [#2 ArcGIS comparison](https://github.com/RobertoTjesse/3-30-300-regel/issues/2) closed. The benchmark saw more trees because its observer sat at 2 x RASTERVALU. With the same DEM and observers, ArcGIS and GDAL agree. See [[Validation against ArcGIS]].

@@ -2,10 +2,10 @@
 
 ## Requirements
 
-- A QGIS / OSGeo4W install. Its Python has GDAL/OGR, and PyQGIS for the validation project; nothing is installed with pip.
+- A QGIS / OSGeo4W install. That is all the software the analysis needs: its Python has GDAL/OGR and PyQGIS, and it comes with GRASS GIS for the 300. Nothing is installed with pip.
 - Access to the source data (see [[Data sources]]).
 - ArcGIS Pro with Spatial Analyst, only for the ArcGIS comparisons.
-- For now, FME and a local Valhalla for the 300.
+- Only for the optional check of the 300: Valhalla (`pip install pyvalhalla` in a separate environment; see the 300's README).
 - For the 30, the BKB 2024 crown raster in `data/raw/bkb_2024.tif`.
 
 ## Setup
@@ -18,7 +18,6 @@
    - `OSGEO4W_ROOT`: your QGIS/OSGeo4W install
    - `VIEWANALYSE_DIR`: the folder with one DEM `.tif` and one tree `.gpkg` per municipality
    - `MUNICIPALITIES`: `[]` for all, or a list of names
-   - `FME_OUTPUT_DIR`: only if the FME results are not in `data/fme_output/`
 3. Build the two province-wide sources once:
    ```
    gdalbuildvrt data/interim/province_dem.vrt "<VIEWANALYSE_DIR>\*.tif"
@@ -35,7 +34,7 @@ Run everything from the repository root with the OSGeo4W Python, e.g. `C:\...\OS
 | The 3, stages 1-3 | `python indicator_3_bomen/etl/01_tile_dem.py`, `02_compute_viewsheds.py --workers 4 --resume`, `03_merge_tiles.py`; or all three per municipality with `indicator_3_bomen/etl/run_all_municipalities.sh` (Git Bash) |
 | The 3, stages 4-6 | `python indicator_3_bomen/etl/04_score_buildings.py`, `05_merge_province.py`, `06_area_summaries.py` |
 | The 30 | `python indicator_30_kroonbedekking/etl/kroonbedekking_gebieden.py` (after stage 6 of the 3) |
-| The 300 | run the workbench in FME and copy the results to `data/fme_output/` |
+| The 300 | `bash indicator_300_park/etl/run_300.sh "01_prepare.py" "03_grass.py --parks-only" "03_grass.py --homes-only"` (see the 300's README) |
 | Web map tiles | `python web/build_tiles.py` (the 3), `python web/build_tiles_30_300.py` (the 30 and 300) and `python web/build_tiles_groen.py` (the 300's green) |
 | Preview the map | `python web/serve.py`, then open http://localhost:8000 |
 | QGIS validation project | `C:\...\OSGeo4W\bin\python-qgis-ltr.bat qgis_validation\build_project.py` |
@@ -47,7 +46,7 @@ Run everything from the repository root with the OSGeo4W Python, e.g. `C:\...\OS
 330300regel/
 ├── indicator_3_bomen/            the 3: etl/ (stages 01-06, config), arcgis_tests/, sde_reexport/, fme/
 ├── indicator_30_kroonbedekking/  the 30: etl/ (BKB 2024 per area), earlier FME workbenches
-├── indicator_300_park/           the 300: FME workbenches
+├── indicator_300_park/           the 300: etl/ (GDAL + GRASS from QGIS), earlier FME workbenches
 ├── web/                          the web map and its tile builders
 ├── qgis_validation/              builds the QGIS validation project
 ├── data/                         all data (gitignored)
