@@ -6,6 +6,7 @@
 |---|---|
 | The 30: land area in whole hectares | CBS rounds the land area to whole hectares, which can shift the percentage of a small buurt by a few points. |
 | The 300: 300 m² threshold | Far below the WHO's 1 ha, so results are more favourable than under the strict norm. |
+| The 300: public access | Not checked per site, beyond leaving out duck decoys and private paths. Cemeteries close at night, and some allotments are locked. |
 | The 300: green without an entrance | 1,063 green areas in the province (1.7% of the green) get no entrance: mostly nature islets left by the water cut, and about 230 parks, allotments and cemeteries where the nearest street is just too far. [#3](https://github.com/RobertoTjesse/3-30-300-regel/issues/3) |
 
 ## Caveats of the 3
@@ -16,6 +17,13 @@
 - The surface model and trees are from 2020-2022 and the homes from 2026, so new-build homes (3-5%) appear in their old surroundings.
 - The surface model has no point classification. A power line can be mistaken for a crown; the height check catches most of these.
 - A value of `0` in a viewshed raster means "no tree within 30 m", not "no data". No NoData value is set on purpose.
+- DEMs must be floating point. `01_tile_dem.py` stops on integer or scaled DEMs; an Int32 export once truncated the heights to whole metres.
+- Some large DEMs (Rotterdam, for example) are stored in strips rather than tiles, so stage 1's windowed reads pull more data off disk than needed.
+
+## Caveats of the 30
+
+- A crown over water counts as crown, while the water is not part of the land area.
+- What counts as a crown (a minimum height, for example) is decided by how BKB 2024 was made.
 
 ## Resolved
 

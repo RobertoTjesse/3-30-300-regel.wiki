@@ -19,7 +19,7 @@ The site is in Dutch. `?lang=en`, or the link at the top of the panel, shows it 
 
 | File | What |
 |---|---|
-| `web/index.html` | the map (MapLibre + PMTiles); settings (`PROVINCE`, `REPO`, colours, texts) at the top of the `<script>` |
+| `web/index.html` | the map (MapLibre + PMTiles); settings (`PROVINCE`, `REPO`, colours, texts) at the top of the `<script>`; every text is written as `L("Nederlands", "English")` |
 | `web/uitleg/*.html`, `web/uitleg/en/*.html` | explanation pages in Dutch and English |
 | `web/build_tiles.py` | `web/data/3.pmtiles` from `<Province>_gebieden.gpkg` and `<Province>_woningen.gpkg` |
 | `web/build_tiles_30_300.py` | `web/data/30-300.pmtiles` (areas, homes) and `web/data/looptijd.pmtiles` (walking zones, entrances), from the 30 per area (`<Province>_kroonbedekking.csv`), the GRASS walking distance per home of the 300 and the 3's areas |
