@@ -12,6 +12,7 @@ It needs QGIS's own Python (PyQGIS); the plain OSGeo4W Python will not do. `run_
 
 | Group | What |
 |---|---|
+| De 300: open methode (OSGeo4W: GDAL en GRASS; Valhalla ter vergelijking) | the open 300 for the province: the merged green areas, the green per source and the entrances; the Valhalla isochrones (300 m, 5 and 15 min); the walking distance per home from GRASS; per home GRASS against Valhalla (300 m) and GRASS and Valhalla against FME (5 min) |
 | De 300: groen op loopafstand (FME) | home buildings inside and outside the 5- and 15-minute zones, the walking zones, the park entrances |
 | De 30: kroonbedekking per wijk / buurt 2023 (FME) | canopy cover per CBS wijk and buurt 2023; grey = no crown data |
 | De 3 per gemeente / wijk / buurt | share of homes with >= 3 visible trees, in the web map's colours |
