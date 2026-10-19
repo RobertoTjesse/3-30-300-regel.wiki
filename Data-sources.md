@@ -9,7 +9,7 @@ Everything under `data/` is gitignored, so no large file ends up in the reposito
 | Surface model | AHN4 DSM, 0.5 m, *ruw* (`Geo_raster.TOPOGRAFIE.AHN4_05M_RUW`), one `.tif` per municipality | flown 2020-2022 | 3 |
 | Tree points | NEO tree data (purchased, not public), one `.gpkg` per municipality | 2020-2022 | 3 |
 | Tree crowns | Boomkroonbedekking 2024 (BKB 2024), Friedenau Society, from lidar; the Netherlands at 0.25 m (`data/raw/bkb_2024.tif`) | 2024 | 30 |
-| Land and water | Land cover 2024 (landbedekking), Friedenau Society; same 0.25 m grid (`data/raw/landbedekking_2024.tif`) | 2024 | 30 |
+| Land, water and crowns | Technische totaalkaart 2024 (`vsk_2024_v3`), Friedenau Society, 0.25 m, 19 classes; clipped to Zuid-Holland + 1 km (`data/raw/vsk_2024_v3_zh.tif`); national file on `R:\…\Klimaatmonitor\Data_bron\KEA\Totaalkaarten` | 2024 | 30 |
 | Land area per buurt, wijk and gemeente (the 30 per buurt, until 19 October 2026) | CBS Wijk- en Buurtkaart 2025 via PDOK (`oppervlakteLandInHa`, whole hectares) | 2025 | — |
 | Crown polygons (earlier 30, for comparison) | NEO `BOMEN_KRONEN` (purchased) | not recorded | — |
 | Buildings and addresses | BAG via PDOK (`download_bag_pdok.py`) | 27 September 2026 | 3 |
@@ -27,7 +27,7 @@ Everything under `data/` is gitignored, so no large file ends up in the reposito
 | `VIEWANALYSE_DIR` (not copied, 119 GB) | per municipality: AHN DSM `.tif` and NEO trees `.gpkg`; on `R:\ESRI\BEHEER\Projecten\Tijdelijk_Roberto\3-30-300\fme_input\viewanalyse` |
 | `data/interim/` | `kroon_land_5m.tif` (the 30: crown and land per 5 m cell), `province_dem.vrt`, `province_trees.gpkg` (5.2 million trees), BAG buildings and addresses, gemeenten, provincies, wijken, buurten; tiles during a run |
 | `data/processed/` | `<name>_viewshed.tif`, `<name>_woningen.gpkg`, `ZuidHolland_woningen.gpkg`, `ZuidHolland_gebieden.gpkg`, `ZuidHolland_kroon500_woningen.csv` and `_kroon500_gebieden.csv` (the 30), summary CSVs; `experiments/` |
-| `data/raw/` | `bkb_2024.tif`, the crown raster of the 30 (9.2 GB); `landbedekking_2024.tif`, land cover on the same grid (legend in the 30's README) |
+| `data/raw/` | `bkb_2024.tif`, the crown raster of the 30 (9.2 GB); `vsk_2024_v3_zh.tif`, the technische totaalkaart for the 30 (legend in the 30's README) |
 | `data/raw/voorzieningen/`, `top10_groen/`, `top10_recreatiegebieden/`, `osm/` | the green of the 300 and the OpenStreetMap extract |
 | `data/raw/eerdere_berekening/` | local copy of the earlier results and inputs of the 30 and 300; nothing reads it |
 | `data/studiegebied/` | the study-area comparison for one Delft buurt (`indicator_3_bomen/arcgis_tests/studiegebied.py`) |

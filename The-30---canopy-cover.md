@@ -12,8 +12,8 @@ A buurt, wijk or gemeente shows the share of its homes with at least 30%, and th
 
 Open source, Python and GDAL, in [`indicator_30_kroonbedekking/etl/`](https://github.com/RobertoTjesse/3-30-300-regel/tree/master/indicator_30_kroonbedekking):
 
-1. The crowns come from Boomkroonbedekking 2024 (BKB 2024) by Friedenau Society: a raster made from lidar that covers the Netherlands at 0.25 m, with 1 where a crown hangs over the cell (`data/raw/bkb_2024.tif`, 9.2 GB). Land and water come from Friedenau Society's land cover 2024 on the same grid (`data/raw/landbedekking_2024.tif`).
-2. `kroon_raster_5m.py` reads both in blocks of 1 km and counts per 5 m cell the land pixels and the crown pixels on land (0-400 each). Land is everything except water, bridges over water and the sea. The result is `data/interim/kroon_land_5m.tif`, 120 MB, in 5 minutes.
+1. Crowns, land and water come from Friedenau Society's technische totaalkaart 2024 (`vsk_2024_v3.tif`): a raster made from lidar that covers the Netherlands at 0.25 m and gives per pixel the land cover and whether a crown hangs over it (19 classes, legend in the 30's README). It is clipped to Zuid-Holland's bounding box plus 1 km (`data/raw/vsk_2024_v3_zh.tif`, COG, DEFLATE 9, nearest-neighbour overviews); a box, so zones near the provincial border stay whole.
+2. `kroon_raster_5m.py` reads it in blocks of 1 km and counts per 5 m cell the land pixels and the crown pixels on land (0-400 each). Land is everything except water, bridges over water, abroad and the sea. The result is `data/interim/kroon_land_5m.tif`, 120 MB, in 5 minutes.
 3. `kroon_500m_woningen.py` buffers every building's footprint by 500 m and adds up both counts inside. A 500 m buffer is convex, so per grid row its cells form one run; with running sums along the rows, a run costs one subtraction. 978,428 buildings take 3 minutes. On 45 Delft buildings, including the 5 largest footprints, the result is within 0.03 percentage points of brute force (burning each exact buffer into the grid).
 4. The same script assigns every building to the buurt that holds its centroid (as the 3's stage 6 does), weights it by its number of homes, and writes `data/processed/ZuidHolland_kroon500_woningen.csv` and `_kroon500_gebieden.csv`. `web/build_tiles_30_300.py` puts both on the map.
 
@@ -58,5 +58,4 @@ The earlier calculation was higher in all 39 gemeenten, by a median of 23%, whil
 ## Caveats
 
 - What counts as a crown (a minimum height, for example) depends on how BKB 2024 was made.
-- The land cover legend was checked on the data, not confirmed by the supplier: class 7 is buildings (BAG) and class 8 bridges over water (OpenStreetMap). See the 30's README.
 - A 5 m cell counts when its centre lies in the zone; at the edge of a 500 m zone that is a few metres at most.
