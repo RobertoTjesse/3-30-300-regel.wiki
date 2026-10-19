@@ -40,7 +40,15 @@ Input downloads (`download_bag_pdok.py`, PDOK WFS, 204 blocks of 5 km per layer)
 
 ## The 30: canopy cover from BKB 2024
 
-`indicator_30_kroonbedekking/etl/bkb_per_gebied.py` reads the BKB 2024 canopy raster (Friedenau Society, lidar; the Netherlands at 0.25 m, 1.9 trillion pixels, 9.2 GB compressed) in tiles of 1 km.
+The 30 per home, Zuid-Holland, 5 workers:
+
+| Step | Result |
+|---|---|
+| `kroon_raster_5m.py`: crown and land per 5 m cell, 6,300 blocks of 1 km (two 0.25 m rasters, 16 MB each per block) | 5.1 min (0.27 s per block) |
+| `kroon_500m_woningen.py`: 978,428 buildings, 500 m from the facade, 152 tiles of 5 km | 3.2 min (counting 93 s) |
+| Delft only (21,702 buildings) | 10 s |
+
+The 30 per buurt (on the map until 19 October 2026): `indicator_30_kroonbedekking/etl/bkb_per_gebied.py` reads the BKB 2024 canopy raster (Friedenau Society, lidar; the Netherlands at 0.25 m, 1.9 trillion pixels, 9.2 GB compressed) in tiles of 1 km.
 
 | Measurement | Result |
 |---|---|
