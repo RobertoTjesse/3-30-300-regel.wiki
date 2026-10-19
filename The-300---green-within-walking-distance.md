@@ -41,7 +41,7 @@ Everything was computed a second time with Valhalla, an open-source route planne
 
 ![Every street and path within a 15-minute walk from the Provinciehuis, coloured by walking distance](images/300-expansion.png)
 
-| Share of homes within | GRASS (the map) | Valhalla | Valhalla zones | FME (earlier) |
+| Share of homes within | GRASS (the map) | Valhalla | Valhalla zones | Earlier calculation |
 |---|---|---|---|---|
 | 300 m | 36.7% | 38.0% | 46.4% | not computed |
 | 5 minutes | 56.0% | 57.0% | 64.0% | 79.1% |
@@ -57,9 +57,9 @@ Everything was computed a second time with Valhalla, an open-source route planne
 
 ![A home in Delft: over a cycle bridge it is 147 m; without cycle paths Valhalla walks round](images/300-fietspad-voorbeeld.png)
 
-## The earlier FME calculation
+## The earlier calculation
 
-Until 13 October 2026 the map showed an FME calculation (workbench `indicator_300_park/fme/300_2025 regel.fmw`, with PostGIS and a Valhalla server): OSM and TOP10NL green of 2024, 27,111 entrances, 5- and 15-minute zones, and a building counted when any part of it lay in a 5-minute zone. It had 79.1% of homes within 5 minutes; per home it agrees with GRASS for 69%. Most of the difference is the green: FME also counted small woods, scrub, gardens, golf courses and sports grounds.
+Until 13 October 2026 the map showed an earlier calculation (with PostGIS and a Valhalla server): OSM and TOP10NL green of 2024, 27,111 entrances, 5- and 15-minute zones, and a building counted when any part of it lay in a 5-minute zone. It had 79.1% of homes within 5 minutes; per home it agrees with GRASS for 69%. Most of the difference is the green: it also counted small woods, scrub, gardens, golf courses and sports grounds.
 
 ## Run time
 

@@ -25,8 +25,8 @@ All three are computed for the province of Zuid-Holland and shown on one web map
 |---|---|
 | [[Getting started]] | install, configure and run everything |
 | [[The 3 - visible trees]] | method, choices, pipeline stages |
-| [[The 30 - canopy cover]] | method (BKB 2024 per area), results, comparison with the earlier FME calculation |
-| [[The 300 - green within walking distance]] | method, entrances, walking distance with GRASS and Valhalla, comparison with FME |
+| [[The 30 - canopy cover]] | method (BKB 2024 per area), results, comparison with the earlier calculation |
+| [[The 300 - green within walking distance]] | method, entrances, walking distance with GRASS and Valhalla, comparison with the earlier calculation |
 | [[Data sources]] | every input, its source and date |
 | [[Validation against ArcGIS]] | how the 3 was checked, and what was found |
 | [[Web map and publishing]] | the map, the tile files, publishing to GitHub Pages |

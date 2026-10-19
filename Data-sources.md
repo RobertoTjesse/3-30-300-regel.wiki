@@ -26,11 +26,10 @@ Everything under `data/` is gitignored, so no large file ends up in the reposito
 | `VIEWANALYSE_DIR` (not copied, 119 GB) | per municipality: AHN DSM `.tif` and NEO trees `.gpkg`; on `R:\ESRI\BEHEER\Projecten\Tijdelijk_Roberto\3-30-300\fme_input\viewanalyse` |
 | `data/interim/` | `province_dem.vrt`, `province_trees.gpkg` (5.2 million trees), BAG buildings and addresses, gemeenten, provincies, wijken, buurten; tiles during a run |
 | `data/processed/` | `<name>_viewshed.tif`, `<name>_woningen.gpkg`, `ZuidHolland_woningen.gpkg`, `ZuidHolland_gebieden.gpkg`, `ZuidHolland_kroonbedekking.csv` (the 30), summary CSVs; `experiments/` |
-| `data/raw/` | `bkb_2024.tif`, the crown raster of the 30 (9.2 GB) |
+| `data/raw/` | `bkb_2024.tif`, the crown raster of the 30 (9.2 GB); `landbedekking_2024.tif`, land cover on the same grid (not used yet; legend in the 30's README) |
 | `data/raw/voorzieningen/`, `top10_groen/`, `top10_recreatiegebieden/`, `osm/` | the green of the 300 and the OpenStreetMap extract |
-| `data/fme_output/` | the earlier FME results (`300.gdb`, `30_regel_v2.gdb`, `3_lijst.gdb`), kept for comparison; copy of `R:\…\3-30-300\fme output` |
+| `data/raw/eerdere_berekening/` | local copy of the earlier results and inputs of the 30 and 300; nothing reads it |
 | `data/studiegebied/` | the study-area comparison for one Delft buurt (`indicator_3_bomen/arcgis_tests/studiegebied.py`) |
-| `data/fme_input/` | inputs of the earlier FME 300; copy of `R:\…\3-30-300\fme_input` (`panden`, 8.8 GB, stays on R:) |
 | `web/data/` | `3.pmtiles`, `30-300.pmtiles`, `looptijd.pmtiles`, `groen.pmtiles` (published on `gh-pages` only) |
 
 ## Dates

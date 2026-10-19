@@ -109,7 +109,7 @@ industrial estate. A mean distance says little; a share of homes within
 | 3: trees | all NEO tree points, incl. "verdwenen, kleine boom" (21%) | crowns > 28 m² |
 | 3: seen | real line of sight (AHN DSM) from crown top to eye height, within 30 m, from just outside the facade | crown edge within 25 m of the building, no line of sight |
 | 30: area | CBS buurt, land area | 500 m buffer per building, land only |
-| 30: canopy | NEO crown polygons (FME; BKB 2024 lidar being tested) | BomenMonitor |
+| 30: canopy | NEO crown polygons (BKB 2024 lidar being tested) | BomenMonitor |
 | 300: green | OSM + TOP10NL 2024, >= 300 m², not too narrow | BBG 2017 classes, >= 0.5–1 ha |
 | 300: distance | 5 min walk (Valhalla) from park entrances | walking distance over OSM, metres |
 | Result | share of homes meeting each rule; no combined score | mark 0–10 per rule and total per building; mean per area |
@@ -127,7 +127,7 @@ ours (`data/processed/ZuidHolland_samenvatting.csv` and
   (21 vs 7.4). Our gemeente value divides by all land, polders and port
   included; Cobra's is the mean around buildings, so it measures where
   people live. For Delft the two agree better (25 vs 20.9; BKB 2024 gives
-  21.0, NEO/FME 24.7).
+  21.0, NEO 24.7).
 - **3**: hardly related (r = 0.31). We have 84–99% of homes seeing 3 or
   more trees in every municipality; Cobra's mean is 3–5 significant trees
   per building in most of them, which means a large share of buildings below

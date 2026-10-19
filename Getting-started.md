@@ -44,9 +44,9 @@ Run everything from the repository root with the OSGeo4W Python, e.g. `C:\...\OS
 
 ```
 330300regel/
-├── indicator_3_bomen/            the 3: etl/ (stages 01-06, config), arcgis_tests/, sde_reexport/, fme/
-├── indicator_30_kroonbedekking/  the 30: etl/ (BKB 2024 per area), earlier FME workbenches
-├── indicator_300_park/           the 300: etl/ (GDAL + GRASS from QGIS), earlier FME workbenches
+├── indicator_3_bomen/            the 3: etl/ (stages 01-06, config), arcgis_tests/, sde_reexport/
+├── indicator_30_kroonbedekking/  the 30: etl/ (BKB 2024 per area)
+├── indicator_300_park/           the 300: etl/ (GDAL + GRASS from QGIS)
 ├── web/                          the web map and its tile builders
 ├── qgis_validation/              builds the QGIS validation project
 ├── data/                         all data (gitignored)

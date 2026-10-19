@@ -14,7 +14,7 @@ All runs below were made on one Windows workstation, a virtual machine:
 | Disks | two virtual SSDs of 100 GB: `C:` (system, 5 GB free) and `D:` (repository and data, 18 GB free on 2026-10-04) |
 | Network share | `R:`: the elevation models and trees per municipality (119 GB), read in place, never copied |
 | OS | Windows 11 Enterprise (10.0.22631) |
-| Software | QGIS LTR / OSGeo4W: Python 3.12.13, GDAL 3.12.2, NumPy 2.4.2, GRASS 8.4.2; Valhalla 3.9.1 via pyvalhalla (the 300, as a check); ArcGIS Pro 3.6.1 (comparisons only); FME (the earlier 30 and 300) |
+| Software | QGIS LTR / OSGeo4W: Python 3.12.13, GDAL 3.12.2, NumPy 2.4.2, GRASS 8.4.2; Valhalla 3.9.1 via pyvalhalla (the 300, as a check); ArcGIS Pro 3.6.1 (comparisons only) |
 
 Free disk space is the tightest limit: large intermediate files (a province-wide clip of a raster, all viewshed tiles at once) do not fit, so every step works in tiles and deletes its intermediates. Province-wide, the viewshed tiles of the 3 would need ~250 GB; `run_all_municipalities.sh` therefore deletes a municipality's tiles once its result is written.
 
@@ -51,11 +51,11 @@ Input downloads (`download_bag_pdok.py`, PDOK WFS, 204 blocks of 5 km per layer)
 
 The whole raster would be 1.9 TB in memory, so it is never read at once.
 
-The FME version of the 30 (NEO crowns, SQL Server) was run once by a colleague; its run time was not recorded.
+The earlier calculation of the 30 (NEO crowns, SQL Server) was run once by a colleague; its run time was not recorded.
 
 ## The 300: walking distance to green
 
-Until 13 October 2026 the map's 300 was made with FME, PostGIS and a local Valhalla isochrone calculator; run times were not recorded.
+Until 13 October 2026 the map's 300 was made with PostGIS and a local Valhalla isochrone calculator; run times were not recorded.
 
 The current calculation (`indicator_300_park/etl/`, logged in `logs/300_benchmark.csv`), whole province: 3,660 green areas, 14,924 entrances, 1,797,970 homes, 835,427 network segments.
 
