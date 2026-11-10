@@ -50,7 +50,7 @@ A home's score is the highest count in a 1.5 m ring outside its facade, coloured
 | Choice | Why |
 |---|---|
 | Radius 30 m | The rule gives no distance. 30 m is the radius of the earlier 3 analysis, and at that distance a tree is still clearly recognisable as a tree. |
-| Raw surface model (AHN4 DSM, 0.5 m) | Buildings, hedges and crowns have to be able to block the view. In a terrain model everything is open. |
+| Surface model (AHN5 DSM, 0.5 m; AHN4 until October 2026) | Buildings, hedges and crowns have to be able to block the view. In a terrain model everything is open. |
 | Observer at the canopy top | This is the highest surface point within 1.5 m of the tree, ignoring roofs. At the exact tree point the observer sits inside its own crown, which blocks its view: in Delft, 35.5% of the trees then saw almost nothing. |
 | Leave out disappeared and small trees | NEO marks 24.5% of the tree points as "disappeared, small tree" or "not seen once, small tree" (`current_st`). Counting a tree that is gone would make a home pass the rule wrongly, so these points are skipped. In Delft this lowers the homes with 3 or more visible trees from 94.9% to 88.1%. |
 | Height check of 0-35 m above local ground | The DSM has no point classification, so a power line or roof edge could be taken for a crown. Implausible trees (fewer than 1 in 80,000) get a fixed 1.7 m instead. |

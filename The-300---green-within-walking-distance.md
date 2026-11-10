@@ -6,20 +6,21 @@ Does everyone live within 300 m of a park? For every home in Zuid-Holland, the w
 
 | Share of homes within | Zuid-Holland |
 |---|---|
-| 300 m | 36.7% |
-| 5 minutes (425 m) | 56.0% |
-| 15 minutes (1,275 m) | 97.8% |
+| 300 m | 38.9% |
+| 5 minutes (425 m) | 58.1% |
+| 15 minutes (1,275 m) | 98.1% |
 
-1,797,970 homes. Per municipality, between 20.3% (Voorne aan Zee) and 86.7% (Oegstgeest) within 5 minutes.
+1,797,970 homes. Per municipality, between 21.5% (Voorne aan Zee) and 87.8% (Oegstgeest) within 5 minutes.
 
 ## How it is made
 
 1. **Green.** From the provincial facilities map, the parks (layer `parken_vlakken`, OpenStreetMap and TOP10NL, peildatum 17 September 2025). From TOP10NL functioneel gebied: park, recreatiegebied, natuurgebied, nationaal park, landgoed, heemtuin, botanische tuin, begraafplaats and volkstuinen. Duck decoys do not count: most are closed to visitors.
 2. **Water out.** Nature areas such as the Haringvliet and the Biesbosch are largely open water, and a path along their shore would become a park entrance. The water of the CBS municipal map 2025 and of OpenStreetMap is cut out first: 103,076 ha.
 3. **Filter and merge.** Pieces under 300 m² and strips narrower than about 6 m drop out. Polygons that overlap or touch become one green area: 3,660.
-4. **Entrances.** Where an OpenStreetMap path or street crosses the edge, an OSM gate on the edge, and for green without either, points along the edge where a street runs within 10 m: 14,924 entrances.
+4. **Entrances.** Where an OpenStreetMap path or street crosses the edge, an OSM gate on the edge, and for green without either, points along the edge where a street runs within 25 m (parks, recreation areas, estates and gardens) or 10 m (nature, allotments and cemeteries, so islets get no entrance from a path across the water): 16,040 entrances.
 5. **Walking distances.** GRASS computes, from all entrances at once, the shortest walk to every junction of the OSM walking network (footpaths, cycle paths, streets; no motorways or private roads).
-6. **Homes.** Every BAG address with a residential use (the same as for the 3) takes the nearest point on the network; its distance is the walk from there plus the straight line to the street.
+6. **Homes.** Every BAG address with a residential use (the same as for the 3) takes the nearest point on the network; its distance is the walk from there plus the straight line to the street. A home inside a green area is at 0 m.
+7. **The map's distance.** GRASS's distance, or Valhalla's where GRASS has more than 300 m and Valhalla finds a shorter way (`05_combine.py`).
 
 ![Green areas and the 300 m, 5- and 15-minute walking zones in Zuid-Holland](images/300-isochronen-provincie.png)
 
@@ -41,13 +42,13 @@ Everything was computed a second time with Valhalla, an open-source route planne
 
 ![Every street and path within a 15-minute walk from the Provinciehuis, coloured by walking distance](images/300-expansion.png)
 
-| Share of homes within | GRASS (the map) | Valhalla | Valhalla zones | Earlier calculation |
-|---|---|---|---|---|
-| 300 m | 36.7% | 38.0% | 46.4% | not computed |
-| 5 minutes | 56.0% | 57.0% | 64.0% | 79.1% |
-| 15 minutes | 97.8% | 98.0% | 98.2% | 99.2% |
+| Share of homes within | The map | GRASS | Valhalla | Valhalla zones | Earlier calculation |
+|---|---|---|---|---|---|
+| 300 m | 38.9% | 37.1% | 38.4% | 46.8% | not computed |
+| 5 minutes | 58.1% | 56.5% | 57.5% | 64.5% | 79.1% |
+| 15 minutes | 98.1% | 97.9% | 98.1% | 98.2% | 99.2% |
 
-- GRASS and Valhalla agree for 97.8% of homes on 300 m. For 71% of homes the distance differs by 10 m or less, for 93% by 50 m or less. Where they differ, Valhalla's walk is shorter more often: it can reach a home over its own private road.
+- GRASS and Valhalla agree for 97.7% of homes on 300 m. For 70% of homes the distance differs by 10 m or less, for 93% by 50 m or less. Where they differ, Valhalla's walk is shorter more often: it can reach a home over its own private road.
 - Zones (isochrone polygons) also cover the inside of blocks, water and railway land, so they count 8 points more homes within 300 m than the walk itself.
 - Valhalla's default profile closes cycle paths to pedestrians; for the check it got its own `graph.lua` with them open.
 
@@ -63,11 +64,11 @@ Until 13 October 2026 the map showed an earlier calculation (with PostGIS and a 
 
 ## Run time
 
-Whole province, 6 cores, 64 GB: preparing green, water, entrances, network and homes 8 min; GRASS 18 min for the junctions and 4.6 min for 1.8 million homes. Valhalla did the same in 26 min. See [[Benchmarks and hardware]].
+Whole province, 6 cores, 64 GB: preparing green, water, entrances, network and homes 8.4 min; GRASS 19 min for the junctions and 5.4 min for 1.8 million homes. Valhalla did the same in 27 min; combining the two takes 5.3 min. See [[Benchmarks and hardware]].
 
 ## Known issues
 
-- 1,063 green areas in the province get no entrance (1.7% of the green): mostly nature islets left after the water cut, and about 230 parks, allotments and cemeteries where the nearest street is just over 10 m away ([#3](https://github.com/RobertoTjesse/3-30-300-regel/issues/3)).
+- 929 green areas in the province get no entrance (1.7% of the green): mostly nature islets left after the water cut, and allotments and cemeteries. Of the parks, recreation areas and estates, 74 still have none, most of them slivers under half a hectare ([#3](https://github.com/RobertoTjesse/3-30-300-regel/issues/3)).
 - 300 m² is far below the WHO's 1 ha; a 1 ha run is a filter on the same green.
 - Public access is not checked per site.
 

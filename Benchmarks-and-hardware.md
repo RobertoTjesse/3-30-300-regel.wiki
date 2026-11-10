@@ -22,6 +22,8 @@ Free disk space is the tightest limit: large intermediate files (a province-wide
 
 Settings: tiles of 500 m (1000 px) with a 35 m halo, 4 worker processes (`NUM_WORKERS`), radius 30 m; see [[The 3 - visible trees]].
 
+On AHN5 the province ran on 21-22 October 2026, in three parts because the disk filled up; its time per municipality is in [`BENCHMARKS.md`](https://github.com/RobertoTjesse/3-30-300-regel/blob/master/indicator_3_bomen/BENCHMARKS.md) (531 min of process time for stages 1-3). The figures below are from the AHN4 run.
+
 Full province run, 27-28 September 2026 (Zuid-Holland, 52 municipalities): from 21:03 to 05:45, 8 h 42 min wall clock, as two queues of municipalities side by side. Process time per stage (latest run per municipality):
 
 | Stage | Total | Median per municipality | Fastest | Slowest | Volume |
@@ -65,16 +67,17 @@ The earlier calculation of the 30 (NEO crowns, SQL Server) was run once by a col
 
 Until 13 October 2026 the map's 300 was made with PostGIS and a local Valhalla isochrone calculator; run times were not recorded.
 
-The current calculation (`indicator_300_park/etl/`, logged in `logs/300_benchmark.csv`), whole province: 3,660 green areas, 14,924 entrances, 1,797,970 homes, 835,427 network segments.
+The current calculation (`indicator_300_park/etl/`, logged in `logs/300_benchmark.csv`), whole province, run of 9 November 2026: 3,660 green areas, 16,040 entrances, 1,797,970 homes, 835,427 network segments.
 
 | Step | Time |
 |---|---|
-| Green, water, entrances, network, homes (`01_prepare.py`, GDAL) | 8.3 min |
-| Distance to every junction (GRASS) | 18.1 min |
-| 1.8 million homes (GRASS result) | 4.6 min |
-| Map tiles (`build_tiles_30_300.py`, `build_tiles_groen.py`) | 15 min |
-| The check with Valhalla: network, expansion, homes | 0.7 + 13.4 + 12.2 min |
-| The check: comparison and figures (`04_compare.py`) | 19 min |
+| Green, water, entrances, network, homes (`01_prepare.py`, GDAL) | 8.4 min |
+| Distance to every junction (GRASS) | 19.1 min |
+| 1.8 million homes (GRASS result) | 5.4 min |
+| Valhalla: network (once per OSM extract), expansion, homes | 0.7 + 14.4 + 12.6 min |
+| The map's distance: GRASS, or Valhalla beyond 300 m (`05_combine.py`) | 5.3 min |
+| Map tiles (`build_tiles_30_300.py`, `build_tiles_groen.py`) | 15.8 min |
+| The check: comparison and figures (`04_compare.py`) | 12.3 min |
 
 Delft (55,123 homes) takes about a minute. See [[The 300 - green within walking distance]].
 

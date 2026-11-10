@@ -6,7 +6,7 @@
 |---|---|
 | The 300: 300 m² threshold | Far below the WHO's 1 ha, so results are more favourable than under the strict norm. |
 | The 300: public access | Not checked per site, beyond leaving out duck decoys and private paths. Cemeteries close at night, and some allotments are locked. |
-| The 300: green without an entrance | 1,063 green areas in the province (1.7% of the green) get no entrance: mostly nature islets left by the water cut, and about 230 parks, allotments and cemeteries where the nearest street is just too far. [#3](https://github.com/RobertoTjesse/3-30-300-regel/issues/3) |
+| The 300: green without an entrance | 929 green areas in the province (1.7% of the green) get no entrance: mostly nature islets left by the water cut, allotments and cemeteries. Of the parks, recreation areas and estates 74 have none, most under half a hectare (the open-edge rule reaches 25 m for them since 9 November 2026). [#3](https://github.com/RobertoTjesse/3-30-300-regel/issues/3) |
 
 ## Caveats of the 3
 

@@ -15,9 +15,9 @@ All three are computed for the province of Zuid-Holland and shown on one web map
 
 | | Result |
 |---|---|
-| 3 | 85.9% of homes see at least 3 trees and 5.0% see none (1.8 million homes in 978,428 buildings; 3.9 million of the 5.2 million trees, without the disappeared and small ones) |
+| 3 | 85.2% of homes see at least 3 trees and 4.9% see none, on AHN5 (1.8 million homes in 978,428 buildings; 3.9 million of the 5.2 million trees, without the disappeared and small ones) |
 | 30 | 1.8% of the homes have at least 30% canopy within 500 m; the mean is 12.7%. Wassenaar stands out with 27.3% of its homes; in 41 buurten at least half the homes reach 30% |
-| 300 | 36.7% of homes are within a 300 m walk of green, 56.0% within 5 minutes, 97.8% within 15 minutes |
+| 300 | 38.9% of homes are within a 300 m walk of green, 58.1% within 5 minutes, 98.1% within 15 minutes |
 
 ## Pages
 
